@@ -13,7 +13,7 @@ public class HuntMarksWeeklyConfigNode(HuntMarksWeekly module) : ConfigNodeBase<
         ItemSpacing = 4.0f,
         InitialNodes = [
             new LuminaMultiSelectNode<MobHuntOrderType> {
-                GetLabelFunc = item => item.EventItem.ValueNullable?.Name.ToString(),
+                GetLabelFunc = item => item.GetEventItemDisplayName(),
                 OnEdited = module.ModuleConfig.MarkDirty,
                 FilterFunc = orderType => orderType.Type is 2,
                 Options = module.ModuleConfig.TrackedHuntMarks,

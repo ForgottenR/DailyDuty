@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using Lumina.Excel.Sheets;
@@ -6,6 +6,20 @@ using Lumina.Excel.Sheets;
 namespace DailyDuty.Extensions;
 
 public static class MobHuntExtensions {
+    extension(MobHuntOrderType orderType) {
+        public EventItem? GetEventItem() {
+            var sheet = IDataManager.Get().GetExcelSheet<EventItem>(Dalamud.Game.ClientLanguage.ChineseSimplified);
+            return sheet.TryGetRow(orderType.EventItem.RowId, out var eventItem) ? eventItem : null;
+        }
+
+        public string GetEventItemDisplayName() {
+            var eventItem = orderType.GetEventItem();
+            if (eventItem is null) return string.Empty;
+            if (eventItem.Value.Name.ByteLength > 0) return eventItem.Value.Name.ToString();
+            return eventItem.Value.Singular.ToString();
+        }
+    }
+
     extension(ref MobHunt huntStruct) {
         public bool IsBillComplete(byte rowId) {
             var availableMarkId = huntStruct.GetAvailableHuntOrderRowId(rowId);

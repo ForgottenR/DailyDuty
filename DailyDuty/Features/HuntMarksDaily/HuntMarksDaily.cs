@@ -59,7 +59,7 @@ public unsafe class HuntMarksDaily : Module<HuntMarksDailyConfig, DataBase> {
         foreach (var warningId in ModuleConfig.TrackedHuntMarks.Where(huntBill => !MobHunt.Instance()->IsBillComplete((byte)huntBill))) {
             if (!IDataManager.Get().GetExcelSheet<MobHuntOrderType>().TryGetRow(warningId, out var contentNote)) continue;
 
-            result += contentNote.EventItem.ValueNullable?.Name.ToString() + "\n";
+            result += contentNote.GetEventItemDisplayName() + "\n";
         }
 
         result = result.Trim('\n');

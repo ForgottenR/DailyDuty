@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Interfaces;
@@ -48,9 +48,12 @@ public unsafe class MobHuntOrderTypeListItemNode : ListItemNode<MobHuntOrderType
     }
 
     protected override void SetNodeData(MobHuntOrderType itemData) {
-        iconNode.IconId = itemData.EventItem.Value.Icon;
+        var eventItem = itemData.GetEventItem();
+        if (eventItem is null) return;
+
+        iconNode.IconId = eventItem.Value.Icon;
         iconNode.ItemTooltip = itemData.EventItem.RowId;
-        labelNode.String = itemData.EventItem.Value.Name;
+        labelNode.String = itemData.GetEventItemDisplayName();
         statusNode.String = MobHunt.Instance()->IsBillComplete((byte)itemData.RowId) ? "Complete" : "Incomplete";
     }
 

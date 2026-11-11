@@ -15,7 +15,7 @@ public class HuntMarksDailyDataNode(HuntMarksDaily module) : DataNodeBase<HuntMa
     protected override NodeBase BuildDataNode()
         => listNode = new ListNode<MobHuntOrderType, MobHuntOrderTypeListItemNode> {
             OptionsList = IDataManager.Get().GetExcelSheet<MobHuntOrderType>()
-                .Where(row => row is { RowId: not 0, EventItem.ValueNullable.Name.ByteLength: > 0, Type: 1 })
+                .Where(row => row is { RowId: not 0, Type: 1 } && row.GetEventItemDisplayName().Length > 0)
                 .ToList(),
             ItemSpacing = 1.0f,
         };
