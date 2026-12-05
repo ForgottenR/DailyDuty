@@ -122,9 +122,12 @@ public unsafe class PayloadController : IDisposable {
     }
 
     private static void Teleport(uint id) {
+        var telepo = Telepo.Instance();
+        if (telepo is null || IObjectTable.Get().LocalPlayer is null || ICondition.Get().IsBetweenAreas) return;
+
         if (!IDataManager.Get().GetExcelSheet<Aetheryte>().TryGetRow(id, out var aetheryte)) return;
 
         IChatGui.Get().PrintTaggedMessage($"{Strings.Teleport_TeleportingTo} {aetheryte.PlaceName.Value.Name.ToString()}", Strings.Teleport_Teleport);
-        Telepo.Instance()->Teleport(id, 0);
+        telepo->Teleport(id, 0);
     }
 }
